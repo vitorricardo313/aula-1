@@ -16,24 +16,131 @@
       background: linear-gradient(135deg, #0d0d0d 0%, #1a1a2e 100%);
       color: #fff;
       min-height: 100vh;
+      display: flex;
     }
 
+    /* SIDEBAR */
+    .sidebar {
+      width: 250px;
+      background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+      padding: 20px;
+      position: fixed;
+      height: 100vh;
+      overflow-y: auto;
+      box-shadow: 2px 0 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .sidebar-logo {
+      text-align: center;
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #0f3460;
+    }
+
+    .sidebar-logo img {
+      width: 80px;
+      height: 80px;
+      border-radius: 10px;
+      transition: transform 0.3s ease;
+    }
+
+    .sidebar-logo img:hover {
+      transform: scale(1.05);
+    }
+
+    .nav-menu {
+      list-style: none;
+    }
+
+    .nav-item {
+      margin-bottom: 10px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      padding: 12px 15px;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border-left: 3px solid transparent;
+    }
+
+    .nav-link:hover {
+      background: rgba(46, 204, 113, 0.2);
+      border-left-color: #2ecc71;
+      transform: translateX(5px);
+    }
+
+    .nav-link.active {
+      background: rgba(46, 204, 113, 0.3);
+      border-left-color: #2ecc71;
+    }
+
+    .nav-icon {
+      width: 40px;
+      height: 40px;
+      margin-right: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .nav-text {
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    /* MAIN CONTENT */
+    .main-content {
+      margin-left: 250px;
+      flex: 1;
+      width: calc(100% - 250px);
+    }
+
+    /* HEADER */
     header {
       padding: 20px;
       background: linear-gradient(90deg, #16213e 0%, #0f3460 100%);
-      text-align: center;
-      font-weight: bold;
-      font-size: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .header-logo img {
+      height: 50px;
+      object-fit: contain;
+    }
+
+    .header-title {
+      font-size: 24px;
+      font-weight: bold;
       letter-spacing: 2px;
     }
 
     .container {
-      max-width: 900px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 20px;
+      padding: 30px 20px;
+      width: 100%;
     }
 
+    /* CARDS */
     .card {
       background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
       padding: 20px;
@@ -82,6 +189,7 @@
       color: #888;
     }
 
+    /* BOTÕES */
     .btn {
       padding: 12px 24px;
       border: none;
@@ -119,6 +227,17 @@
       background: linear-gradient(90deg, #c0392b 0%, #a93226 100%);
     }
 
+    .btn-secondary {
+      background: linear-gradient(90deg, #0f3460 0%, #16213e 100%);
+      border: 1px solid #2ecc71;
+      color: #fff;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(46, 204, 113, 0.1);
+    }
+
+    /* DOCUMENTOS */
     .doc-item {
       background: #0d0d0d;
       padding: 15px;
@@ -209,10 +328,17 @@
       color: #888;
     }
 
+    .empty-state-image {
+      width: 200px;
+      margin: 20px auto;
+      opacity: 0.7;
+    }
+
     .empty-state p {
       font-size: 16px;
     }
 
+    /* ESTATÍSTICAS */
     .stats {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
@@ -240,9 +366,118 @@
       margin-top: 5px;
     }
 
-    @media (max-width: 600px) {
+    /* DRAG & DROP */
+    .upload-area {
+      border: 2px dashed #2ecc71;
+      border-radius: 10px;
+      padding: 40px;
+      text-align: center;
+      background: rgba(46, 204, 113, 0.1);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      margin: 20px 0;
+    }
+
+    .upload-area:hover {
+      background: rgba(46, 204, 113, 0.2);
+      border-color: #27ae60;
+    }
+
+    .upload-area.drag-over {
+      background: rgba(46, 204, 113, 0.3);
+      border-color: #27ae60;
+    }
+
+    .upload-icon {
+      font-size: 48px;
+      margin-bottom: 10px;
+    }
+
+    .upload-area p {
+      color: #bbb;
+      font-size: 14px;
+    }
+
+    #fileInput {
+      display: none;
+    }
+
+    /* MODAL */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.7);
+    }
+
+    .modal-content {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      margin: 10% auto;
+      padding: 20px;
+      border: 1px solid #2ecc71;
+      border-radius: 12px;
+      width: 80%;
+      max-width: 500px;
+    }
+
+    .close {
+      color: #2ecc71;
+      float: right;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .close:hover {
+      color: #27ae60;
+    }
+
+    /* RESPONSIVO */
+    @media (max-width: 768px) {
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 15px;
+      }
+
+      .main-content {
+        margin-left: 0;
+        width: 100%;
+      }
+
+      .nav-menu {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+      }
+
+      .nav-link {
+        flex-direction: column;
+        text-align: center;
+        padding: 10px;
+      }
+
+      .nav-icon {
+        margin-right: 0;
+        margin-bottom: 5px;
+      }
+
+      .nav-text {
+        font-size: 12px;
+      }
+
       header {
-        font-size: 22px;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .header-title {
+        font-size: 18px;
       }
 
       .doc-header {
@@ -256,37 +491,190 @@
       .stats {
         grid-template-columns: 1fr;
       }
+
+      .upload-area {
+        padding: 20px;
+      }
+
+      .modal-content {
+        width: 90%;
+        margin: 30% auto;
+      }
+    }
+
+    /* PÁGINAS */
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
     }
   </style>
 </head>
 <body>
-  <header>🔐 Protokoll Vault</header>
-  <div class="container">
-    <div class="card">
-      <h3>📝 Adicionar Novo Documento</h3>
-      <div class="form-group">
-        <input type="text" id="nome" placeholder="Nome do documento" required>
-      </div>
-      <div class="form-group">
-        <select id="tipo" required>
-          <option value="">Selecione o tipo...</option>
-          <option value="CRAF">CRAF</option>
-          <option value="CR">CR</option>
-          <option value="Guia">Guia</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label for="validade" class="info-label">Data de Validade</label>
-        <input type="date" id="validade" required>
-      </div>
-      <button class="btn" onclick="addDoc()">💾 Salvar Documento</button>
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <img src="https://via.placeholder.com/80x80?text=PV+Logo" alt="Protokoll Vault Logo">
     </div>
+    <ul class="nav-menu">
+      <li class="nav-item">
+        <a class="nav-link active" onclick="showPage('dashboard')">
+          <div class="nav-icon">
+            <img src="https://via.placeholder.com/40x40?text=📊" alt="Dashboard">
+          </div>
+          <span class="nav-text">Dashboard</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" onclick="showPage('upload')">
+          <div class="nav-icon">
+            <img src="https://via.placeholder.com/40x40?text=📤" alt="Upload">
+          </div>
+          <span class="nav-text">Upload</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" onclick="showPage('documentos')">
+          <div class="nav-icon">
+            <img src="https://via.placeholder.com/40x40?text=📋" alt="Documentos">
+          </div>
+          <span class="nav-text">Documentos</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" onclick="showPage('sobre')">
+          <div class="nav-icon">
+            <img src="https://via.placeholder.com/40x40?text=ℹ️" alt="Sobre">
+          </div>
+          <span class="nav-text">Sobre</span>
+        </a>
+      </li>
+    </ul>
+  </aside>
 
-    <div class="stats" id="stats"></div>
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+    <!-- HEADER -->
+    <header>
+      <div class="header-content">
+        <div class="header-logo">
+          <img src="https://via.placeholder.com/200x50?text=PROTOKOLL+VAULT" alt="Protokoll Vault">
+        </div>
+        <div class="header-title">VAULT</div>
+      </div>
+    </header>
 
-    <div class="lista-container">
-      <div class="lista-title">📋 Documentos Armazenados</div>
-      <div id="lista"></div>
+    <!-- CONTAINER -->
+    <div class="container">
+      <!-- PÁGINA: DASHBOARD -->
+      <div id="dashboard" class="page active">
+        <h2 style="color: #2ecc71; margin-bottom: 20px;">📊 Dashboard</h2>
+        <div class="stats" id="stats"></div>
+
+        <div class="card">
+          <h3>📝 Documentos Recentes</h3>
+          <div id="recentDocs"></div>
+        </div>
+      </div>
+
+      <!-- PÁGINA: UPLOAD -->
+      <div id="upload" class="page">
+        <div class="card">
+          <h3>📤 Fazer Upload de Documento</h3>
+          
+          <div class="form-group">
+            <input type="text" id="nomeUpload" placeholder="Nome do documento" required>
+          </div>
+
+          <div class="form-group">
+            <select id="tipoUpload" required>
+              <option value="">Selecione o tipo...</option>
+              <option value="CRAF">CRAF</option>
+              <option value="CR">CR</option>
+              <option value="Guia">Guia</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="validadeUpload" class="info-label">Data de Validade</label>
+            <input type="date" id="validadeUpload" required>
+          </div>
+
+          <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+            <div class="upload-icon">📁</div>
+            <p>Clique ou arraste seu arquivo aqui</p>
+            <p style="font-size: 12px; color: #888;">Formatos aceitos: PDF, JPG, PNG, DOC, XLS, PPT</p>
+            <input type="file" id="fileInput" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,.xls,.xlsx,.ppt,.pptx">
+          </div>
+
+          <div id="fileNameDisplay" style="margin-top: 10px; color: #2ecc71;"></div>
+
+          <button class="btn" onclick="uploadDoc()">💾 Salvar Documento</button>
+        </div>
+      </div>
+
+      <!-- PÁGINA: DOCUMENTOS -->
+      <div id="documentos" class="page">
+        <div class="card">
+          <h3>🔍 Filtrar Documentos</h3>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px;">
+            <input type="text" id="searchInput" placeholder="Buscar por nome..." onkeyup="filterDocs()">
+            <select id="filterTipo" onchange="filterDocs()">
+              <option value="">Todos os tipos</option>
+              <option value="CRAF">CRAF</option>
+              <option value="CR">CR</option>
+              <option value="Guia">Guia</option>
+            </select>
+            <select id="filterStatus" onchange="filterDocs()">
+              <option value="">Todos os status</option>
+              <option value="valid">Válido</option>
+              <option value="warning">Próximo de vencer</option>
+              <option value="expired">Vencido</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="lista-container">
+          <div class="lista-title">📋 Seus Documentos</div>
+          <div id="lista"></div>
+        </div>
+      </div>
+
+      <!-- PÁGINA: SOBRE -->
+      <div id="sobre" class="page">
+        <div class="card">
+          <h3>ℹ️ Sobre o Protokoll Vault</h3>
+          <p style="line-height: 1.6; color: #bbb;">
+            <strong style="color: #2ecc71;">Protokoll Vault</strong> é um sistema seguro de gerenciamento de documentos com rastreamento de validade.
+          </p>
+          <p style="margin-top: 15px; color: #bbb;">
+            <strong>Funcionalidades:</strong>
+          </p>
+          <ul style="margin-left: 20px; color: #bbb;">
+            <li>✅ Upload seguro de documentos (PDF, Imagens, Documentos)</li>
+            <li>✅ Rastreamento automático de validade</li>
+            <li>✅ Alertas para documentos próximos de vencer</li>
+            <li>✅ Armazenamento local e seguro</li>
+            <li>✅ Interface intuitiva e responsiva</li>
+            <li>✅ Gerenciamento completo de documentos</li>
+          </ul>
+          <p style="margin-top: 20px; color: #bbb;">
+            <strong>Versão:</strong> 1.0.0<br>
+            <strong>Desenvolvido com:</strong> HTML5, CSS3, JavaScript<br>
+            <strong>Armazenamento:</strong> localStorage (100% offline)
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <div id="docModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <div id="modalBody"></div>
     </div>
   </div>
 
@@ -307,10 +695,55 @@
       localStorage.setItem('protokoll-docs', JSON.stringify(docs));
     }
 
-    function addDoc() {
-      const nome = document.getElementById('nome').value.trim();
-      const tipo = document.getElementById('tipo').value;
-      const validade = document.getElementById('validade').value;
+    // Mudar de página
+    function showPage(pageId) {
+      const pages = document.querySelectorAll('.page');
+      pages.forEach(page => page.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+
+      const navLinks = document.querySelectorAll('.nav-link');
+      navLinks.forEach(link => link.classList.remove('active'));
+      event.target.closest('.nav-link').classList.add('active');
+
+      if (pageId === 'dashboard') {
+        renderDashboard();
+      } else if (pageId === 'documentos') {
+        render();
+      }
+    }
+
+    // Upload de documento
+    document.getElementById('fileInput').addEventListener('change', function() {
+      const fileName = this.files[0]?.name || '';
+      document.getElementById('fileNameDisplay').textContent = fileName ? `✅ Arquivo selecionado: ${fileName}` : '';
+    });
+
+    // Drag & Drop
+    const uploadArea = document.querySelector('.upload-area');
+    uploadArea.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      uploadArea.classList.add('drag-over');
+    });
+
+    uploadArea.addEventListener('dragleave', () => {
+      uploadArea.classList.remove('drag-over');
+    });
+
+    uploadArea.addEventListener('drop', (e) => {
+      e.preventDefault();
+      uploadArea.classList.remove('drag-over');
+      const files = e.dataTransfer.files;
+      if (files.length > 0) {
+        document.getElementById('fileInput').files = files;
+        document.getElementById('fileNameDisplay').textContent = `✅ Arquivo selecionado: ${files[0].name}`;
+      }
+    });
+
+    function uploadDoc() {
+      const nome = document.getElementById('nomeUpload').value.trim();
+      const tipo = document.getElementById('tipoUpload').value;
+      const validade = document.getElementById('validadeUpload').value;
+      const fileInput = document.getElementById('fileInput');
 
       // Validação
       if (!nome) {
@@ -325,8 +758,11 @@
         alert('⚠️ Por favor, selecione uma data de validade');
         return;
       }
+      if (!fileInput.files[0]) {
+        alert('⚠️ Por favor, selecione um arquivo');
+        return;
+      }
 
-      // Verificar se data não é passada
       const dataValidade = new Date(validade);
       const hoje = new Date();
       if (dataValidade < hoje) {
@@ -334,27 +770,31 @@
         return;
       }
 
-      docs.push({
-        id: Date.now(),
-        nome,
-        tipo,
-        validade,
-        dataCriacao: new Date().toLocaleDateString('pt-BR')
-      });
+      // Ler arquivo
+      const file = fileInput.files[0];
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        docs.push({
+          id: Date.now(),
+          nome,
+          tipo,
+          validade,
+          dataCriacao: new Date().toLocaleDateString('pt-BR'),
+          arquivo: e.target.result,
+          nomeArquivo: file.name,
+          tamanhoArquivo: (file.size / 1024).toFixed(2) + ' KB'
+        });
 
-      saveDocs();
-      document.getElementById('nome').value = '';
-      document.getElementById('tipo').value = '';
-      document.getElementById('validade').value = '';
-      render();
-    }
-
-    function deleteDoc(id) {
-      if (confirm('Tem certeza que deseja deletar este documento?')) {
-        docs = docs.filter(doc => doc.id !== id);
         saveDocs();
+        document.getElementById('nomeUpload').value = '';
+        document.getElementById('tipoUpload').value = '';
+        document.getElementById('validadeUpload').value = '';
+        document.getElementById('fileInput').value = '';
+        document.getElementById('fileNameDisplay').textContent = '';
+        alert('✅ Documento enviado com sucesso!');
         render();
-      }
+      };
+      reader.readAsDataURL(file);
     }
 
     function getStatus(validade) {
@@ -363,15 +803,15 @@
       const diff = Math.ceil((data - hoje) / (1000 * 60 * 60 * 24));
 
       if (diff < 0) {
-        return { text: `Vencido há ${Math.abs(diff)} dias`, class: 'status-expired' };
+        return { text: `Vencido há ${Math.abs(diff)} dias`, class: 'status-expired', type: 'expired' };
       }
       if (diff === 0) {
-        return { text: 'Vence hoje!', class: 'status-warning' };
+        return { text: 'Vence hoje!', class: 'status-warning', type: 'warning' };
       }
       if (diff < 7) {
-        return { text: `Vence em ${diff} dias`, class: 'status-warning' };
+        return { text: `Vence em ${diff} dias`, class: 'status-warning', type: 'warning' };
       }
-      return { text: `Válido por ${diff} dias`, class: 'status-valid' };
+      return { text: `Válido por ${diff} dias`, class: 'status-valid', type: 'valid' };
     }
 
     function getStats() {
@@ -409,18 +849,121 @@
       `;
     }
 
-    function render() {
-      const lista = document.getElementById('lista');
+    function renderDashboard() {
       renderStats();
-
+      const recentDocsContainer = document.getElementById('recentDocs');
+      
       if (docs.length === 0) {
-        lista.innerHTML = '<div class="empty-state"><p>📭 Nenhum documento adicionado ainda</p></div>';
+        recentDocsContainer.innerHTML = '<p style="color: #888;">Nenhum documento cadastrado ainda.</p>';
         return;
       }
 
-      // Ordenar por data de validade
-      const docsSorted = [...docs].sort((a, b) => new Date(a.validade) - new Date(b.validade));
+      const docsSorted = [...docs].sort((a, b) => new Date(b.dataCriacao) - new Date(a.dataCriacao)).slice(0, 5);
+      recentDocsContainer.innerHTML = docsSorted.map(doc => {
+        const status = getStatus(doc.validade);
+        return `
+          <div style="padding: 10px 0; border-bottom: 1px solid #0f3460;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <div style="color: #2ecc71; font-weight: bold;">${doc.nome}</div>
+                <div style="font-size: 12px; color: #888;">${doc.tipo} • ${new Date(doc.validade + 'T00:00:00').toLocaleDateString('pt-BR')}</div>
+              </div>
+              <span class="${status.class}">${status.text}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
 
+    function deleteDoc(id) {
+      if (confirm('Tem certeza que deseja deletar este documento?')) {
+        docs = docs.filter(doc => doc.id !== id);
+        saveDocs();
+        render();
+      }
+    }
+
+    function viewDoc(id) {
+      const doc = docs.find(d => d.id === id);
+      if (!doc) return;
+
+      const status = getStatus(doc.validade);
+      const modalBody = document.getElementById('modalBody');
+      modalBody.innerHTML = `
+        <h3 style="color: #2ecc71; margin-bottom: 20px;">${doc.nome}</h3>
+        <div style="display: grid; gap: 10px; margin-bottom: 20px;">
+          <div>
+            <strong style="color: #bbb;">Tipo:</strong>
+            <div>${doc.tipo}</div>
+          </div>
+          <div>
+            <strong style="color: #bbb;">Validade:</strong>
+            <div>${new Date(doc.validade + 'T00:00:00').toLocaleDateString('pt-BR')}</div>
+          </div>
+          <div>
+            <strong style="color: #bbb;">Status:</strong>
+            <div><span class="${status.class}">${status.text}</span></div>
+          </div>
+          <div>
+            <strong style="color: #bbb;">Arquivo:</strong>
+            <div>${doc.nomeArquivo} (${doc.tamanhoArquivo})</div>
+          </div>
+          <div>
+            <strong style="color: #bbb;">Data de Upload:</strong>
+            <div>${doc.dataCriacao}</div>
+          </div>
+        </div>
+        <button class="btn btn-secondary" onclick="downloadDoc(${id})">📥 Download</button>
+        <button class="btn btn-delete" onclick="deleteDoc(${id})">🗑️ Deletar</button>
+      `;
+
+      document.getElementById('docModal').style.display = 'block';
+    }
+
+    function downloadDoc(id) {
+      const doc = docs.find(d => d.id === id);
+      if (!doc) return;
+
+      const link = document.createElement('a');
+      link.href = doc.arquivo;
+      link.download = doc.nomeArquivo;
+      link.click();
+    }
+
+    function closeModal() {
+      document.getElementById('docModal').style.display = 'none';
+    }
+
+    function filterDocs() {
+      const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+      const filterTipo = document.getElementById('filterTipo').value;
+      const filterStatus = document.getElementById('filterStatus').value;
+
+      const filtered = docs.filter(doc => {
+        const matchSearch = doc.nome.toLowerCase().includes(searchTerm);
+        const matchTipo = !filterTipo || doc.tipo === filterTipo;
+        const status = getStatus(doc.validade);
+        const matchStatus = !filterStatus || status.type === filterStatus;
+
+        return matchSearch && matchTipo && matchStatus;
+      });
+
+      renderFiltered(filtered);
+    }
+
+    function renderFiltered(filtered) {
+      const lista = document.getElementById('lista');
+
+      if (filtered.length === 0) {
+        lista.innerHTML = `
+          <div class="empty-state">
+            <p>📭 Nenhum documento encontrado</p>
+          </div>
+        `;
+        return;
+      }
+
+      const docsSorted = [...filtered].sort((a, b) => new Date(a.validade) - new Date(b.validade));
       lista.innerHTML = docsSorted.map(doc => {
         const status = getStatus(doc.validade);
         const classItem = status.class.replace('status-', '');
@@ -444,13 +987,29 @@
                 <div><span class="${status.class}">${status.text}</span></div>
               </div>
             </div>
-            <button class="btn btn-delete" onclick="deleteDoc(${doc.id})">🗑️ Deletar</button>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+              <button class="btn btn-secondary" onclick="viewDoc(${doc.id})">👁️ Ver</button>
+              <button class="btn btn-delete" onclick="deleteDoc(${doc.id})">🗑️ Deletar</button>
+            </div>
           </div>
         `;
       }).join('');
     }
 
-    // Inicializar ao carregar a página
+    function render() {
+      renderStats();
+      filterDocs();
+    }
+
+    // Fechar modal ao clicar fora
+    window.onclick = function(event) {
+      const modal = document.getElementById('docModal');
+      if (event.target == modal) {
+        modal.style.display = 'none';
+      }
+    }
+
+    // Inicializar
     window.addEventListener('DOMContentLoaded', loadDocs);
   </script>
 </body>
