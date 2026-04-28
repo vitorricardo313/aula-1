@@ -28,6 +28,7 @@
       height: 100vh;
       overflow-y: auto;
       box-shadow: 2px 0 10px rgba(0, 0, 0, 0.5);
+      z-index: 100;
     }
 
     .sidebar-logo {
@@ -37,15 +38,14 @@
       border-bottom: 1px solid #0f3460;
     }
 
-    .sidebar-logo img {
-      width: 80px;
-      height: 80px;
-      border-radius: 10px;
-      transition: transform 0.3s ease;
+    .logo-icon {
+      font-size: 60px;
+      margin-bottom: 10px;
     }
 
-    .sidebar-logo img:hover {
-      transform: scale(1.05);
+    .sidebar-logo h2 {
+      font-size: 16px;
+      color: #2ecc71;
     }
 
     .nav-menu {
@@ -66,6 +66,7 @@
       cursor: pointer;
       transition: all 0.3s ease;
       border-left: 3px solid transparent;
+      font-size: 14px;
     }
 
     .nav-link:hover {
@@ -77,26 +78,14 @@
     .nav-link.active {
       background: rgba(46, 204, 113, 0.3);
       border-left-color: #2ecc71;
+      font-weight: 600;
     }
 
     .nav-icon {
-      width: 40px;
-      height: 40px;
+      font-size: 20px;
       margin-right: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .nav-icon img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-
-    .nav-text {
-      font-weight: 600;
-      font-size: 14px;
+      width: 25px;
+      text-align: center;
     }
 
     /* MAIN CONTENT */
@@ -122,9 +111,8 @@
       gap: 15px;
     }
 
-    .header-logo img {
-      height: 50px;
-      object-fit: contain;
+    .header-icon {
+      font-size: 40px;
     }
 
     .header-title {
@@ -166,10 +154,18 @@
       margin-bottom: 12px;
     }
 
+    .form-group label {
+      display: block;
+      color: #bbb;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
     input, select {
       width: 100%;
       padding: 12px;
-      margin-top: 5px;
+      margin-top: 0px;
       border-radius: 6px;
       border: 1px solid #0f3460;
       background: #0d0d0d;
@@ -235,6 +231,12 @@
 
     .btn-secondary:hover {
       background: rgba(46, 204, 113, 0.1);
+    }
+
+    .btn-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
     }
 
     /* DOCUMENTOS */
@@ -328,10 +330,9 @@
       color: #888;
     }
 
-    .empty-state-image {
-      width: 200px;
-      margin: 20px auto;
-      opacity: 0.7;
+    .empty-icon {
+      font-size: 48px;
+      margin-bottom: 15px;
     }
 
     .empty-state p {
@@ -436,6 +437,12 @@
       color: #27ae60;
     }
 
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+
     /* RESPONSIVO */
     @media (max-width: 768px) {
       .sidebar {
@@ -443,6 +450,7 @@
         height: auto;
         position: relative;
         padding: 15px;
+        margin-bottom: 20px;
       }
 
       .main-content {
@@ -500,6 +508,10 @@
         width: 90%;
         margin: 30% auto;
       }
+
+      .btn-group {
+        grid-template-columns: 1fr;
+      }
     }
 
     /* PÁGINAS */
@@ -510,44 +522,50 @@
     .page.active {
       display: block;
     }
+
+    .page-title {
+      font-size: 24px;
+      color: #2ecc71;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .page-title-icon {
+      font-size: 28px;
+    }
   </style>
 </head>
 <body>
   <!-- SIDEBAR -->
   <aside class="sidebar">
     <div class="sidebar-logo">
-      <img src="https://via.placeholder.com/80x80?text=PV+Logo" alt="Protokoll Vault Logo">
+      <div class="logo-icon">🔐</div>
+      <h2>PROTOKOLL VAULT</h2>
     </div>
     <ul class="nav-menu">
       <li class="nav-item">
         <a class="nav-link active" onclick="showPage('dashboard')">
-          <div class="nav-icon">
-            <img src="https://via.placeholder.com/40x40?text=📊" alt="Dashboard">
-          </div>
+          <span class="nav-icon">📊</span>
           <span class="nav-text">Dashboard</span>
         </a>
       </li>
       <li class="nav-item">
         <a class="nav-link" onclick="showPage('upload')">
-          <div class="nav-icon">
-            <img src="https://via.placeholder.com/40x40?text=📤" alt="Upload">
-          </div>
+          <span class="nav-icon">📤</span>
           <span class="nav-text">Upload</span>
         </a>
       </li>
       <li class="nav-item">
         <a class="nav-link" onclick="showPage('documentos')">
-          <div class="nav-icon">
-            <img src="https://via.placeholder.com/40x40?text=📋" alt="Documentos">
-          </div>
+          <span class="nav-icon">📋</span>
           <span class="nav-text">Documentos</span>
         </a>
       </li>
       <li class="nav-item">
         <a class="nav-link" onclick="showPage('sobre')">
-          <div class="nav-icon">
-            <img src="https://via.placeholder.com/40x40?text=ℹ️" alt="Sobre">
-          </div>
+          <span class="nav-icon">ℹ️</span>
           <span class="nav-text">Sobre</span>
         </a>
       </li>
@@ -559,10 +577,8 @@
     <!-- HEADER -->
     <header>
       <div class="header-content">
-        <div class="header-logo">
-          <img src="https://via.placeholder.com/200x50?text=PROTOKOLL+VAULT" alt="Protokoll Vault">
-        </div>
-        <div class="header-title">VAULT</div>
+        <div class="header-icon">🔐</div>
+        <div class="header-title">PROTOKOLL VAULT</div>
       </div>
     </header>
 
@@ -570,7 +586,10 @@
     <div class="container">
       <!-- PÁGINA: DASHBOARD -->
       <div id="dashboard" class="page active">
-        <h2 style="color: #2ecc71; margin-bottom: 20px;">📊 Dashboard</h2>
+        <div class="page-title">
+          <span class="page-title-icon">📊</span>
+          Dashboard
+        </div>
         <div class="stats" id="stats"></div>
 
         <div class="card">
@@ -581,14 +600,21 @@
 
       <!-- PÁGINA: UPLOAD -->
       <div id="upload" class="page">
+        <div class="page-title">
+          <span class="page-title-icon">📤</span>
+          Fazer Upload
+        </div>
+        
         <div class="card">
-          <h3>📤 Fazer Upload de Documento</h3>
+          <h3>📤 Novo Documento</h3>
           
           <div class="form-group">
-            <input type="text" id="nomeUpload" placeholder="Nome do documento" required>
+            <label for="nomeUpload">Nome do Documento</label>
+            <input type="text" id="nomeUpload" placeholder="Ex: CRAF-2024-01" required>
           </div>
 
           <div class="form-group">
+            <label for="tipoUpload">Tipo de Documento</label>
             <select id="tipoUpload" required>
               <option value="">Selecione o tipo...</option>
               <option value="CRAF">CRAF</option>
@@ -598,14 +624,14 @@
           </div>
 
           <div class="form-group">
-            <label for="validadeUpload" class="info-label">Data de Validade</label>
+            <label for="validadeUpload">Data de Validade</label>
             <input type="date" id="validadeUpload" required>
           </div>
 
           <div class="upload-area" onclick="document.getElementById('fileInput').click()">
             <div class="upload-icon">📁</div>
-            <p>Clique ou arraste seu arquivo aqui</p>
-            <p style="font-size: 12px; color: #888;">Formatos aceitos: PDF, JPG, PNG, DOC, XLS, PPT</p>
+            <p><strong>Clique ou arraste seu arquivo aqui</strong></p>
+            <p style="font-size: 12px; color: #888;">PDF, JPG, PNG, DOC, XLS, PPT</p>
             <input type="file" id="fileInput" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,.xls,.xlsx,.ppt,.pptx">
           </div>
 
@@ -617,9 +643,14 @@
 
       <!-- PÁGINA: DOCUMENTOS -->
       <div id="documentos" class="page">
+        <div class="page-title">
+          <span class="page-title-icon">📋</span>
+          Documentos
+        </div>
+
         <div class="card">
           <h3>🔍 Filtrar Documentos</h3>
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px;">
+          <div class="filter-grid">
             <input type="text" id="searchInput" placeholder="Buscar por nome..." onkeyup="filterDocs()">
             <select id="filterTipo" onchange="filterDocs()">
               <option value="">Todos os tipos</option>
@@ -629,9 +660,9 @@
             </select>
             <select id="filterStatus" onchange="filterDocs()">
               <option value="">Todos os status</option>
-              <option value="valid">Válido</option>
-              <option value="warning">Próximo de vencer</option>
-              <option value="expired">Vencido</option>
+              <option value="valid">✅ Válido</option>
+              <option value="warning">⚠️ Próximo vencer</option>
+              <option value="expired">❌ Vencido</option>
             </select>
           </div>
         </div>
@@ -644,26 +675,40 @@
 
       <!-- PÁGINA: SOBRE -->
       <div id="sobre" class="page">
+        <div class="page-title">
+          <span class="page-title-icon">ℹ️</span>
+          Sobre
+        </div>
+
         <div class="card">
           <h3>ℹ️ Sobre o Protokoll Vault</h3>
-          <p style="line-height: 1.6; color: #bbb;">
-            <strong style="color: #2ecc71;">Protokoll Vault</strong> é um sistema seguro de gerenciamento de documentos com rastreamento de validade.
+          <p style="line-height: 1.6; color: #bbb; margin-bottom: 15px;">
+            <strong style="color: #2ecc71;">Protokoll Vault</strong> é um sistema seguro de gerenciamento de documentos com rastreamento automático de validade.
           </p>
-          <p style="margin-top: 15px; color: #bbb;">
-            <strong>Funcionalidades:</strong>
-          </p>
-          <ul style="margin-left: 20px; color: #bbb;">
-            <li>✅ Upload seguro de documentos (PDF, Imagens, Documentos)</li>
+          
+          <h4 style="color: #2ecc71; margin-top: 20px; margin-bottom: 10px;">✨ Funcionalidades:</h4>
+          <ul style="margin-left: 20px; color: #bbb; line-height: 1.8;">
+            <li>✅ Upload seguro de documentos (PDF, Imagens, Documentos, Planilhas)</li>
             <li>✅ Rastreamento automático de validade</li>
             <li>✅ Alertas para documentos próximos de vencer</li>
-            <li>✅ Armazenamento local e seguro</li>
+            <li>✅ Busca e filtros avançados</li>
+            <li>✅ Armazenamento local e seguro (localStorage)</li>
             <li>✅ Interface intuitiva e responsiva</li>
             <li>✅ Gerenciamento completo de documentos</li>
+            <li>✅ Download de arquivos a qualquer momento</li>
           </ul>
-          <p style="margin-top: 20px; color: #bbb;">
+
+          <h4 style="color: #2ecc71; margin-top: 20px; margin-bottom: 10px;">🔒 Segurança:</h4>
+          <p style="color: #bbb;">
+            Todos os dados são armazenados localmente no seu navegador. Nenhuma informação é enviada para servidores externos. Você tem total controle sobre seus documentos.
+          </p>
+
+          <h4 style="color: #2ecc71; margin-top: 20px; margin-bottom: 10px;">📊 Informações Técnicas:</h4>
+          <p style="color: #bbb;">
             <strong>Versão:</strong> 1.0.0<br>
             <strong>Desenvolvido com:</strong> HTML5, CSS3, JavaScript<br>
-            <strong>Armazenamento:</strong> localStorage (100% offline)
+            <strong>Armazenamento:</strong> localStorage (100% offline)<br>
+            <strong>Responsivo:</strong> Desktop, Tablet, Mobile
           </p>
         </div>
       </div>
@@ -685,14 +730,23 @@
     function loadDocs() {
       const saved = localStorage.getItem('protokoll-docs');
       if (saved) {
-        docs = JSON.parse(saved);
-        render();
+        try {
+          docs = JSON.parse(saved);
+          render();
+        } catch (e) {
+          console.error('Erro ao carregar documentos:', e);
+          docs = [];
+        }
       }
     }
 
     // Salvar dados no localStorage
     function saveDocs() {
-      localStorage.setItem('protokoll-docs', JSON.stringify(docs));
+      try {
+        localStorage.setItem('protokoll-docs', JSON.stringify(docs));
+      } catch (e) {
+        alert('⚠️ Erro ao salvar. Você pode ter atingido o limite de armazenamento.');
+      }
     }
 
     // Mudar de página
@@ -720,24 +774,26 @@
 
     // Drag & Drop
     const uploadArea = document.querySelector('.upload-area');
-    uploadArea.addEventListener('dragover', (e) => {
-      e.preventDefault();
-      uploadArea.classList.add('drag-over');
-    });
+    if (uploadArea) {
+      uploadArea.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        uploadArea.classList.add('drag-over');
+      });
 
-    uploadArea.addEventListener('dragleave', () => {
-      uploadArea.classList.remove('drag-over');
-    });
+      uploadArea.addEventListener('dragleave', () => {
+        uploadArea.classList.remove('drag-over');
+      });
 
-    uploadArea.addEventListener('drop', (e) => {
-      e.preventDefault();
-      uploadArea.classList.remove('drag-over');
-      const files = e.dataTransfer.files;
-      if (files.length > 0) {
-        document.getElementById('fileInput').files = files;
-        document.getElementById('fileNameDisplay').textContent = `✅ Arquivo selecionado: ${files[0].name}`;
-      }
-    });
+      uploadArea.addEventListener('drop', (e) => {
+        e.preventDefault();
+        uploadArea.classList.remove('drag-over');
+        const files = e.dataTransfer.files;
+        if (files.length > 0) {
+          document.getElementById('fileInput').files = files;
+          document.getElementById('fileNameDisplay').textContent = `✅ Arquivo selecionado: ${files[0].name}`;
+        }
+      });
+    }
 
     function uploadDoc() {
       const nome = document.getElementById('nomeUpload').value.trim();
@@ -792,6 +848,7 @@
         document.getElementById('fileInput').value = '';
         document.getElementById('fileNameDisplay').textContent = '';
         alert('✅ Documento enviado com sucesso!');
+        showPage('documentos');
         render();
       };
       reader.readAsDataURL(file);
@@ -836,15 +893,15 @@
       statsContainer.innerHTML = `
         <div class="stat-box">
           <div class="stat-number">${stats.total}</div>
-          <div class="stat-label">Total de Docs</div>
+          <div class="stat-label">📊 Total de Docs</div>
         </div>
         <div class="stat-box">
           <div class="stat-number" style="color: #e74c3c;">${stats.vencidos}</div>
-          <div class="stat-label">Vencidos</div>
+          <div class="stat-label">❌ Vencidos</div>
         </div>
         <div class="stat-box">
           <div class="stat-number" style="color: #f1c40f;">${stats.proximosVencer}</div>
-          <div class="stat-label">Próx. Vencer</div>
+          <div class="stat-label">⚠️ Próx. Vencer</div>
         </div>
       `;
     }
@@ -854,7 +911,7 @@
       const recentDocsContainer = document.getElementById('recentDocs');
       
       if (docs.length === 0) {
-        recentDocsContainer.innerHTML = '<p style="color: #888;">Nenhum documento cadastrado ainda.</p>';
+        recentDocsContainer.innerHTML = '<p style="color: #888;">📭 Nenhum documento cadastrado ainda. Comece a fazer upload!</p>';
         return;
       }
 
@@ -863,7 +920,7 @@
         const status = getStatus(doc.validade);
         return `
           <div style="padding: 10px 0; border-bottom: 1px solid #0f3460;">
-            <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
               <div>
                 <div style="color: #2ecc71; font-weight: bold;">${doc.nome}</div>
                 <div style="font-size: 12px; color: #888;">${doc.tipo} • ${new Date(doc.validade + 'T00:00:00').toLocaleDateString('pt-BR')}</div>
@@ -880,6 +937,7 @@
         docs = docs.filter(doc => doc.id !== id);
         saveDocs();
         render();
+        closeModal();
       }
     }
 
@@ -913,8 +971,10 @@
             <div>${doc.dataCriacao}</div>
           </div>
         </div>
-        <button class="btn btn-secondary" onclick="downloadDoc(${id})">📥 Download</button>
-        <button class="btn btn-delete" onclick="deleteDoc(${id})">🗑️ Deletar</button>
+        <div class="btn-group">
+          <button class="btn btn-secondary" onclick="downloadDoc(${id})">📥 Download</button>
+          <button class="btn btn-delete" onclick="deleteDoc(${id})">🗑️ Deletar</button>
+        </div>
       `;
 
       document.getElementById('docModal').style.display = 'block';
@@ -957,7 +1017,8 @@
       if (filtered.length === 0) {
         lista.innerHTML = `
           <div class="empty-state">
-            <p>📭 Nenhum documento encontrado</p>
+            <div class="empty-icon">📭</div>
+            <p>Nenhum documento encontrado</p>
           </div>
         `;
         return;
@@ -987,7 +1048,7 @@
                 <div><span class="${status.class}">${status.text}</span></div>
               </div>
             </div>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div class="btn-group">
               <button class="btn btn-secondary" onclick="viewDoc(${doc.id})">👁️ Ver</button>
               <button class="btn btn-delete" onclick="deleteDoc(${doc.id})">🗑️ Deletar</button>
             </div>
