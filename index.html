@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Protokoll Vault</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0d0d0d 0%, #1a1a2e 100%);
+      color: #fff;
+      min-height: 100vh;
+    }
+
+    header {
+      padding: 20px;
+      background: linear-gradient(90deg, #16213e 0%, #0f3460 100%);
+      text-align: center;
+      font-weight: bold;
+      font-size: 28px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+      letter-spacing: 2px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .card {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 15px;
+      border-left: 4px solid #2ecc71;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .card h3 {
+      margin-bottom: 15px;
+      color: #2ecc71;
+      font-size: 18px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      margin-top: 5px;
+      border-radius: 6px;
+      border: 1px solid #0f3460;
+      background: #0d0d0d;
+      color: #fff;
+      font-size: 14px;
+      transition: border-color 0.3s ease, background-color 0.3s ease;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: #2ecc71;
+      background: #16213e;
+      box-shadow: 0 0 8px rgba(46, 204, 113, 0.3);
+    }
+
+    input::placeholder {
+      color: #888;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #2ecc71 0%, #27ae60 100%);
+      color: #000;
+      cursor: pointer;
+      margin-top: 10px;
+      font-weight: bold;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      width: 100%;
+    }
+
+    .btn:hover {
+      background: linear-gradient(90deg, #27ae60 0%, #229954 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(46, 204, 113, 0.3);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-delete {
+      padding: 8px 16px;
+      background: linear-gradient(90deg, #e74c3c 0%, #c0392b 100%);
+      color: #fff;
+      margin-top: 10px;
+      width: 100%;
+      font-size: 13px;
+    }
+
+    .btn-delete:hover {
+      background: linear-gradient(90deg, #c0392b 0%, #a93226 100%);
+    }
+
+    .doc-item {
+      background: #0d0d0d;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      border-left: 4px solid #2ecc71;
+    }
+
+    .doc-item.warning {
+      border-left-color: #f1c40f;
+    }
+
+    .doc-item.expired {
+      border-left-color: #e74c3c;
+      opacity: 0.8;
+    }
+
+    .doc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      margin-bottom: 10px;
+    }
+
+    .doc-name {
+      font-weight: bold;
+      font-size: 16px;
+      color: #2ecc71;
+      word-break: break-word;
+      flex: 1;
+    }
+
+    .doc-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      font-size: 13px;
+      margin: 10px 0;
+    }
+
+    .info-label {
+      color: #bbb;
+      font-weight: 600;
+    }
+
+    .status-valid {
+      color: #2ecc71;
+      font-weight: bold;
+      display: inline-block;
+      padding: 4px 8px;
+      background: rgba(46, 204, 113, 0.2);
+      border-radius: 4px;
+    }
+
+    .status-warning {
+      color: #f1c40f;
+      font-weight: bold;
+      display: inline-block;
+      padding: 4px 8px;
+      background: rgba(241, 196, 15, 0.2);
+      border-radius: 4px;
+    }
+
+    .status-expired {
+      color: #e74c3c;
+      font-weight: bold;
+      display: inline-block;
+      padding: 4px 8px;
+      background: rgba(231, 76, 60, 0.2);
+      border-radius: 4px;
+    }
+
+    .lista-container {
+      margin-top: 30px;
+    }
+
+    .lista-title {
+      font-size: 20px;
+      color: #2ecc71;
+      margin-bottom: 15px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #2ecc71;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: #888;
+    }
+
+    .empty-state p {
+      font-size: 16px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .stat-box {
+      background: #0d0d0d;
+      padding: 15px;
+      border-radius: 8px;
+      text-align: center;
+      border: 1px solid #0f3460;
+    }
+
+    .stat-number {
+      font-size: 24px;
+      font-weight: bold;
+      color: #2ecc71;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: #bbb;
+      margin-top: 5px;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        font-size: 22px;
+      }
+
+      .doc-header {
+        flex-direction: column;
+      }
+
+      .doc-info {
+        grid-template-columns: 1fr;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>🔐 Protokoll Vault</header>
+  <div class="container">
+    <div class="card">
+      <h3>📝 Adicionar Novo Documento</h3>
+      <div class="form-group">
+        <input type="text" id="nome" placeholder="Nome do documento" required>
+      </div>
+      <div class="form-group">
+        <select id="tipo" required>
+          <option value="">Selecione o tipo...</option>
+          <option value="CRAF">CRAF</option>
+          <option value="CR">CR</option>
+          <option value="Guia">Guia</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="validade" class="info-label">Data de Validade</label>
+        <input type="date" id="validade" required>
+      </div>
+      <button class="btn" onclick="addDoc()">💾 Salvar Documento</button>
+    </div>
+
+    <div class="stats" id="stats"></div>
+
+    <div class="lista-container">
+      <div class="lista-title">📋 Documentos Armazenados</div>
+      <div id="lista"></div>
+    </div>
+  </div>
+
+  <script>
+    let docs = [];
+
+    // Carregar dados do localStorage
+    function loadDocs() {
+      const saved = localStorage.getItem('protokoll-docs');
+      if (saved) {
+        docs = JSON.parse(saved);
+        render();
+      }
+    }
+
+    // Salvar dados no localStorage
+    function saveDocs() {
+      localStorage.setItem('protokoll-docs', JSON.stringify(docs));
+    }
+
+    function addDoc() {
+      const nome = document.getElementById('nome').value.trim();
+      const tipo = document.getElementById('tipo').value;
+      const validade = document.getElementById('validade').value;
+
+      // Validação
+      if (!nome) {
+        alert('⚠️ Por favor, insira o nome do documento');
+        return;
+      }
+      if (!tipo) {
+        alert('⚠️ Por favor, selecione um tipo de documento');
+        return;
+      }
+      if (!validade) {
+        alert('⚠️ Por favor, selecione uma data de validade');
+        return;
+      }
+
+      // Verificar se data não é passada
+      const dataValidade = new Date(validade);
+      const hoje = new Date();
+      if (dataValidade < hoje) {
+        alert('⚠️ A data de validade não pode ser no passado');
+        return;
+      }
+
+      docs.push({
+        id: Date.now(),
+        nome,
+        tipo,
+        validade,
+        dataCriacao: new Date().toLocaleDateString('pt-BR')
+      });
+
+      saveDocs();
+      document.getElementById('nome').value = '';
+      document.getElementById('tipo').value = '';
+      document.getElementById('validade').value = '';
+      render();
+    }
+
+    function deleteDoc(id) {
+      if (confirm('Tem certeza que deseja deletar este documento?')) {
+        docs = docs.filter(doc => doc.id !== id);
+        saveDocs();
+        render();
+      }
+    }
+
+    function getStatus(validade) {
+      const hoje = new Date();
+      const data = new Date(validade + 'T00:00:00');
+      const diff = Math.ceil((data - hoje) / (1000 * 60 * 60 * 24));
+
+      if (diff < 0) {
+        return { text: `Vencido há ${Math.abs(diff)} dias`, class: 'status-expired' };
+      }
+      if (diff === 0) {
+        return { text: 'Vence hoje!', class: 'status-warning' };
+      }
+      if (diff < 7) {
+        return { text: `Vence em ${diff} dias`, class: 'status-warning' };
+      }
+      return { text: `Válido por ${diff} dias`, class: 'status-valid' };
+    }
+
+    function getStats() {
+      const total = docs.length;
+      const vencidos = docs.filter(doc => {
+        const data = new Date(doc.validade + 'T00:00:00');
+        return data < new Date();
+      }).length;
+      const proximosVencer = docs.filter(doc => {
+        const data = new Date(doc.validade + 'T00:00:00');
+        const hoje = new Date();
+        const diff = Math.ceil((data - hoje) / (1000 * 60 * 60 * 24));
+        return diff >= 0 && diff < 7;
+      }).length;
+
+      return { total, vencidos, proximosVencer };
+    }
+
+    function renderStats() {
+      const stats = getStats();
+      const statsContainer = document.getElementById('stats');
+      statsContainer.innerHTML = `
+        <div class="stat-box">
+          <div class="stat-number">${stats.total}</div>
+          <div class="stat-label">Total de Docs</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number" style="color: #e74c3c;">${stats.vencidos}</div>
+          <div class="stat-label">Vencidos</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number" style="color: #f1c40f;">${stats.proximosVencer}</div>
+          <div class="stat-label">Próx. Vencer</div>
+        </div>
+      `;
+    }
+
+    function render() {
+      const lista = document.getElementById('lista');
+      renderStats();
+
+      if (docs.length === 0) {
+        lista.innerHTML = '<div class="empty-state"><p>📭 Nenhum documento adicionado ainda</p></div>';
+        return;
+      }
+
+      // Ordenar por data de validade
+      const docsSorted = [...docs].sort((a, b) => new Date(a.validade) - new Date(b.validade));
+
+      lista.innerHTML = docsSorted.map(doc => {
+        const status = getStatus(doc.validade);
+        const classItem = status.class.replace('status-', '');
+
+        return `
+          <div class="doc-item ${classItem}">
+            <div class="doc-header">
+              <div class="doc-name">${doc.nome}</div>
+            </div>
+            <div class="doc-info">
+              <div>
+                <div class="info-label">Tipo</div>
+                <div>${doc.tipo}</div>
+              </div>
+              <div>
+                <div class="info-label">Validade</div>
+                <div>${new Date(doc.validade + 'T00:00:00').toLocaleDateString('pt-BR')}</div>
+              </div>
+              <div>
+                <div class="info-label">Status</div>
+                <div><span class="${status.class}">${status.text}</span></div>
+              </div>
+            </div>
+            <button class="btn btn-delete" onclick="deleteDoc(${doc.id})">🗑️ Deletar</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Inicializar ao carregar a página
+    window.addEventListener('DOMContentLoaded', loadDocs);
+  </script>
+</body>
+</html>
